@@ -250,7 +250,7 @@ function footer() {
   <div class="wrap footer-bottom">
     <p>© ${year} ${site.name}. ${site.legalNote}.</p>
     <p class="footer-sister">Also from our group: ${site.sister.map((s) => `<a href="${s.url}" rel="noopener">${s.name}</a>`).join(' · ')}</p>
-    <p><a href="/privacy/">Privacy</a> · <a href="/sitemap.xml">Sitemap</a> · Developed by <a href="${site.developer.url}" target="_blank" rel="noopener">${site.developer.name}</a></p>
+    <p><a href="/privacy/">Privacy</a> · <a href="/sitemap.xml">Sitemap</a> · Developed by <a href="${site.developer.url}" target="_blank" rel="noopener">${site.developer.name}</a> · <a href="tel:${site.developer.phone.replace(/\s/g, '')}">${site.developer.phone}</a></p>
   </div>
 </footer>
 <div class="float-cta" aria-label="Quick contact">

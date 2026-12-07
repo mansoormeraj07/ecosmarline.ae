@@ -24,6 +24,7 @@ AddDefaultCharset utf-8
   RewriteRule ^(contact|contact-us|get-a-quote|quote)(\.php|\.html)?/?$ /contact/ [L,R=301]
   RewriteRule ^(products|services)(\.php|\.html)?/?$ /pergolas/ [L,R=301]
   RewriteRule ^(blog|news|articles)(\.php|\.html)?/?$ /guides/ [L,R=301]
+  RewriteRule ^product-details\.php$ /pergolas/? [L,R=301]
   RewriteRule ^(gallery|projects?|portfolio)(\.php|\.html)?/?$ /projects/ [L,R=301]
   RewriteRule ^(.*bioclimatic.*|.*louv(?:e)?red.*|.*motori[sz]ed.*pergola.*)(\.php|\.html)?$ /pergolas/bioclimatic-louvered-pergola/ [NC,L,R=301]
   RewriteRule ^(.*glass-?rooms?.*|.*sunroom.*)(\.php|\.html)?$ /glass-rooms/ [NC,L,R=301]
