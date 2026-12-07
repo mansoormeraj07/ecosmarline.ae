@@ -1,0 +1,70 @@
+name: Build & publish production
+
+# main = approved source. Every push to main builds the static site, runs SEO checks,
+# and publishes the result to the `production` branch. The cPanel cron job deploys
+# from `production` only when its commit changes.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Fetch source photos listed in src/images/images.json (optional)
+        run: node scripts/fetch-images.mjs
+        continue-on-error: true
+
+      - name: Build (fails on SEO problems)
+        run: npm run build
+
+      - name: PHP syntax check
+        run: for f in $(find dist/api -name '*.php'); do php -l "$f"; done
+
+      - name: Form handler test
+        run: npm run test:form
+
+      - name: Publish to production branch
+        if: github.event_name != 'pull_request'
+        env:
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          REPO: ${{ github.repository }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          SHA="${GITHUB_SHA}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf /tmp/prod && mkdir -p /tmp/prod
+          cd /tmp/prod
+          git init -q
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${REPO}.git"
+          if git fetch -q --depth 1 origin production; then git checkout -q -b production FETCH_HEAD; else git checkout -q --orphan production; fi
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$GITHUB_WORKSPACE/dist" site
+          mkdir deploy && cp "$GITHUB_WORKSPACE"/deploy/*.sh "$GITHUB_WORKSPACE"/deploy/*.example* "$GITHUB_WORKSPACE"/deploy/cron.txt deploy/
+          printf '# production\n\nBuilt automatically from main@%s. Do not edit this branch by hand.\n' "$SHA" > README.md
+          git add -A
+          if git diff --cached --quiet; then echo "No changes to publish"; exit 0; fi
+          git commit -q -m "Deploy ${SHA::7}: $(printf '%s' "${COMMIT_MSG:-manual run}" | head -n 1 | cut -c1-80)"
+          git push -q origin production
+          echo "Published ${SHA::7} to production"

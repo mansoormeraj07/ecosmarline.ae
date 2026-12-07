@@ -1,0 +1,100 @@
+# Eco Smart Line — Apache configuration (deployed with the site; edit in GitHub, not on the server)
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Let AutoSSL / Let's Encrypt validation through untouched
+  RewriteRule ^\.well-known/ - [L]
+
+  # Force HTTPS and the bare domain (one hop)
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+  # Old site URLs -> new pages (see docs/redirects.md for the full list and reasons)
+  RewriteRule ^index\.php$ / [L,R=301]
+  RewriteRule ^(index|home)\.html?$ / [L,R=301]
+  RewriteRule ^(about|about-us)(\.php|\.html)?/?$ /about/ [L,R=301]
+  RewriteRule ^(contact|contact-us|get-a-quote|quote)(\.php|\.html)?/?$ /contact/ [L,R=301]
+  RewriteRule ^(products|services)(\.php|\.html)?/?$ /pergolas/ [L,R=301]
+  RewriteRule ^(blog|news|articles)(\.php|\.html)?/?$ /guides/ [L,R=301]
+  RewriteRule ^(gallery|projects?|portfolio)(\.php|\.html)?/?$ /projects/ [L,R=301]
+  RewriteRule ^(.*bioclimatic.*|.*louv(?:e)?red.*|.*motori[sz]ed.*pergola.*)(\.php|\.html)?$ /pergolas/bioclimatic-louvered-pergola/ [NC,L,R=301]
+  RewriteRule ^(.*glass-?rooms?.*|.*sunroom.*)(\.php|\.html)?$ /glass-rooms/ [NC,L,R=301]
+  RewriteRule ^(.*sliding.*|.*bi-?fold.*|.*folding.*)(\.php|\.html)?$ /sliding-glass-walls/ [NC,L,R=301]
+  RewriteRule ^(.*skylight.*|.*canop(?:y|ies).*|.*glass-roof.*)(\.php|\.html)?$ /pergolas/glass-roof-pergola/ [NC,L,R=301]
+  RewriteRule ^(.*pergola.*)(\.php|\.html)$ /pergolas/ [NC,L,R=301]
+
+  # Add trailing slash to directory-style URLs
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} !\.[a-z0-9]{2,5}$ [NC]
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteRule ^ %{REQUEST_URI}/ [L,R=301]
+</IfModule>
+
+# ---------- security headers ----------
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://www.googletagmanager.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+  Header unset X-Powered-By
+</IfModule>
+
+# ---------- protect internal files ----------
+<FilesMatch "(^\.|\.(md|log|sh|json\.bak|lock|ini|env)$|^(composer|package)(-lock)?\.json$)">
+  Require all denied
+</FilesMatch>
+<Files "build-info.json">
+  Require all granted
+</Files>
+<Files "site.webmanifest">
+  Require all granted
+</Files>
+
+# ---------- compression ----------
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml application/xml application/javascript application/json image/svg+xml application/manifest+json
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript application/json image/svg+xml application/manifest+json
+</IfModule>
+
+# ---------- caching ----------
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType application/manifest+json .webmanifest
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/xml "access plus 1 hour"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|woff2|avif|webp)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

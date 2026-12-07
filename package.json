@@ -1,0 +1,32 @@
+{
+  "name": "ecosmartline-ae",
+  "version": "1.0.0",
+  "description": "Eco Smart Line (ecosmartline.ae) website",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test:form": "node tests/form.test.mjs",
+    "test": "npm run build && npm run test:form",
+    "seo:audit": "node scripts/seo-audit.mjs",
+    "images": "node scripts/fetch-images.mjs",
+    "preview": "php -S 127.0.0.1:8080 -t dist"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mansoormeraj07/ecosmarline.ae.git"
+  },
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/mansoormeraj07/ecosmarline.ae/issues"
+  },
+  "homepage": "https://github.com/mansoormeraj07/ecosmarline.ae#readme",
+  "devDependencies": {
+    "@fontsource/fraunces": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "sharp": "^0.35.6"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

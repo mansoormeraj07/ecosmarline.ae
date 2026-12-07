@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.cache/
+src/images/originals/
+*.log
+.env
+config.php
+!deploy/config.example.php
+.DS_Store

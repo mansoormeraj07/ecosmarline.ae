@@ -1,0 +1,4 @@
+# cPanel > Advanced > Cron Jobs — add ONE job for ecosmartline.ae (leave any existing jobs untouched).
+# Every 15 minutes. It clones the production branch on first run, then exits immediately
+# unless a new commit was pushed. Output goes to ~/.ecosmartline/deploy/cron.out
+*/15 * * * * /bin/bash -c 'mkdir -p "$HOME/.ecosmartline/deploy" && cd "$HOME/.ecosmartline/deploy" && { [ -d repo/.git ] || git clone -q --depth 1 -b production https://github.com/mansoormeraj07/ecosmarline.ae.git repo; } && /bin/bash repo/deploy/deploy.sh' >> "$HOME/.ecosmartline/deploy/cron.out" 2>&1
