@@ -19,8 +19,8 @@
 #   deploy.sh --status        print deployed commit and recent backups
 #   deploy.sh --rollback [file]  restore the latest (or given) backup and pause
 #                             auto-deploy of the current commit until a newer one is pushed
-#   deploy.sh --archive-legacy  ONE-TIME: move the old website's files out of the
-#                             web root into ~/.ecosmartline/legacy-<time>/ (no deletion).
+#   deploy.sh --archive-legacy  ONE-TIME: move files that are NOT part of the deployed release
+#                             (the old website) into ~/.ecosmartline/legacy-<time>/ (no deletion).
 #                             Only run after the owner approves.
 #
 # Settings are read from ~/.ecosmartline/deploy.env (outside the web root):
@@ -91,16 +91,22 @@ main() {
     mkdir -p "$dest"
     log "archiving legacy site files from $DOCROOT to $dest"
     tar -czf "$dest/full-docroot-backup.tar.gz" -C "$DOCROOT" .
-    local moved=0
-    while IFS= read -r -d '' entry; do
-      local name="${entry#"$DOCROOT"/}"
+    local moved=0 tops entry name
+    # Top-level names that belong to the current deployed release are kept in place.
+    tops="$(mktemp)"
+    [ -f "$MANIFEST" ] && cut -d/ -f1 "$MANIFEST" | sort -u > "$tops"
+    for entry in "$DOCROOT"/* "$DOCROOT"/.[!.]* "$DOCROOT"/..?*; do
+      [ -e "$entry" ] || continue
+      name="${entry#"$DOCROOT"/}"
       if [[ "$name" =~ $PROTECT_RE ]]; then continue; fi
+      if grep -qxF -- "$name" "$tops"; then continue; fi
       mv -- "$entry" "$dest/"
       moved=$((moved + 1))
-    done < <(find "$DOCROOT" -mindepth 1 -maxdepth 1 -print0)
-    rm -f "$SHA_FILE" "$MANIFEST"
+      log "archived $name"
+    done
+    rm -f "$tops"
     log "archived $moved top-level entries; full tarball at $dest/full-docroot-backup.tar.gz"
-    echo "Legacy files moved to $dest. Run deploy.sh --force to publish the new site."
+    echo "Legacy files moved to $dest."
     exit 0
   fi
 
@@ -198,12 +204,18 @@ restore() {
   local cur="$DEPLOY_DIR/manifest.txt" rel
   if [ -f "$cur" ] && [ -f "$backup.manifest" ]; then
     # Files the failed release added (not present in the backup's manifest) are removed first.
+    # (No process substitution: /dev/fd is not available inside CageFS cron.)
+    local a b added
+    a="$(mktemp)"; b="$(mktemp)"; added="$(mktemp)"
+    LC_ALL=C sort "$cur" > "$a"; LC_ALL=C sort "$backup.manifest" > "$b"
+    LC_ALL=C comm -23 "$a" "$b" > "$added" || true
     while IFS= read -r rel; do
       [ -n "$rel" ] || continue
       [[ "$rel" =~ $PROTECT_RE ]] && continue
       case "$rel" in *..*) continue;; esac
       rm -f -- "$DOCROOT/$rel" || true
-    done < <(LC_ALL=C comm -23 "$cur" <(LC_ALL=C sort "$backup.manifest") || true)
+    done < "$added"
+    rm -f "$a" "$b" "$added"
   fi
   if ! tar -xzf "$backup" -C "$DOCROOT" >> "$LOG" 2>&1; then
     log "restore: extracting $backup FAILED — restore manually from this file"
