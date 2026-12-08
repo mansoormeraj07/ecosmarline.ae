@@ -42,7 +42,17 @@ owner) and per-community location pages (would be thin doorway pages). Add them 
 - Internal links checked at build; weekly live audit (`scripts/seo-audit.mjs`) checks status, canonical, metadata,
   noindex, broken links and HTTP→HTTPS/www redirects, and opens a GitHub issue if anything breaks.
 
-## Performance (local Lighthouse, mobile, 7 Dec 2026, before server compression/caching)
+## Performance — live site (Lighthouse 12, mobile, GitHub Actions, 8 Dec 2026)
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Home | 100 | 100 | 100 | 100 | 1.4 s | 0 |
+| Bioclimatic pergola | 100 | 100 | 100 | 100 | 1.4 s | 0 |
+| Glass rooms | 100 | 100 | 100 | 100 | 1.3 s | 0 |
+| Contact | 100 | 100 | 100 | 100 | 1.3 s | 0 |
+
+Live SEO audit (same day): 19 sitemap URLs, 27 internal links, 0 errors, 0 warnings.
+
+## Performance — local build (mobile, 7 Dec 2026, before server compression/caching)
 | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Home | 99 | 100 | 100 | 100 | 2.0 s | 0 | 10 ms |
