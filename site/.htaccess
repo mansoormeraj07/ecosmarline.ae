@@ -17,20 +17,20 @@ AddDefaultCharset utf-8
   RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
   RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 
-  # Old site URLs -> new pages (see docs/redirects.md for the full list and reasons)
+  # Old site URLs -> new pages. Only .php/.html URLs of the previous site are matched,
+  # so new clean URLs (e.g. /guides/glass-room-uae-heat/) are never redirected.
   RewriteRule ^index\.php$ / [L,R=301]
   RewriteRule ^(index|home)\.html?$ / [L,R=301]
-  RewriteRule ^(about|about-us)(\.php|\.html)?/?$ /about/ [L,R=301]
-  RewriteRule ^(contact|contact-us|get-a-quote|quote)(\.php|\.html)?/?$ /contact/ [L,R=301]
-  RewriteRule ^(products|services)(\.php|\.html)?/?$ /pergolas/ [L,R=301]
-  RewriteRule ^(blog|news|articles)(\.php|\.html)?/?$ /guides/ [L,R=301]
-  RewriteRule ^product-details\.php$ /pergolas/? [L,R=301]
-  RewriteRule ^(gallery|projects?|portfolio)(\.php|\.html)?/?$ /projects/ [L,R=301]
-  RewriteRule ^(.*bioclimatic.*|.*louv(?:e)?red.*|.*motori[sz]ed.*pergola.*)(\.php|\.html)?$ /pergolas/bioclimatic-louvered-pergola/ [NC,L,R=301]
-  RewriteRule ^(.*glass-?rooms?.*|.*sunroom.*)(\.php|\.html)?$ /glass-rooms/ [NC,L,R=301]
-  RewriteRule ^(.*sliding.*|.*bi-?fold.*|.*folding.*)(\.php|\.html)?$ /sliding-glass-walls/ [NC,L,R=301]
-  RewriteRule ^(.*skylight.*|.*canop(?:y|ies).*|.*glass-roof.*)(\.php|\.html)?$ /pergolas/glass-roof-pergola/ [NC,L,R=301]
-  RewriteRule ^(.*pergola.*)(\.php|\.html)$ /pergolas/ [NC,L,R=301]
+  RewriteRule ^(about|about-us)\.(php|html?)$ /about/ [NC,L,R=301]
+  RewriteRule ^(contact|contact-us|get-a-quote|quote)\.(php|html?)$ /contact/ [NC,L,R=301]
+  RewriteRule ^(products|services|product-details)\.(php|html?)$ /pergolas/? [NC,L,R=301]
+  RewriteRule ^(blog|blog-details|news|articles)\.(php|html?)$ /guides/? [NC,L,R=301]
+  RewriteRule ^(gallery|projects?|portfolio)\.(php|html?)$ /projects/ [NC,L,R=301]
+  RewriteRule ^[^/]*(bioclimatic|louv(e)?red|motori[sz]ed)[^/]*\.(php|html?)$ /pergolas/bioclimatic-louvered-pergola/ [NC,L,R=301]
+  RewriteRule ^[^/]*(glass-?rooms?|sunroom)[^/]*\.(php|html?)$ /glass-rooms/ [NC,L,R=301]
+  RewriteRule ^[^/]*(sliding|bi-?fold|folding)[^/]*\.(php|html?)$ /sliding-glass-walls/ [NC,L,R=301]
+  RewriteRule ^[^/]*(skylight|canop|glass-roof)[^/]*\.(php|html?)$ /pergolas/glass-roof-pergola/ [NC,L,R=301]
+  RewriteRule ^[^/]*pergola[^/]*\.(php|html?)$ /pergolas/ [NC,L,R=301]
 
   # Add trailing slash to directory-style URLs
   RewriteCond %{REQUEST_FILENAME} !-f
