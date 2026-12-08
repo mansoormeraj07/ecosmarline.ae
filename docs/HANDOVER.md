@@ -10,15 +10,21 @@
   (see `docs/DEPLOYMENT.md`).
 - Weekly read-only SEO audit and monthly Lighthouse (GitHub Actions; reports kept as artifacts; issue opened on errors).
 
-## Needed from the owner before go-live
-1. Access to the cPanel account that hosts **ecosmartline.ae** (it is not in the ecopergola.ae account).
-2. Approval to archive the current ecosmartline.ae website (moved to a private folder + full backup, not deleted).
-3. SMTP: create a mailbox such as `no-reply@ecosmartline.ae` in that cPanel and enter its password in
+## Live status (8 Dec 2026)
+- Live at https://ecosmartline.ae since 7 Dec 2026 17:27 UTC (cPanel account `ecosmartlineae`, web root `public_html`).
+- Old site archived (not deleted) to `~/.ecosmartline/legacy-20261207-172704/` with a full `.tar.gz`.
+- Cron: every 15 min, deploys new `production` commits; after each deploy, IndexNow notifies Bing and other
+  IndexNow engines of the sitemap URLs (key file `/d0c5f61619c6df5f0c85ae9093636ad1.txt`, public by design).
+- Verified live: pages 200, old `.php` URLs 301, old scripts 404, internal files 403, HSTS/CSP/nosniff headers, Brotli.
+- Form: test enquiry accepted on the live server and sent via the server's mail(); inbox delivery to be confirmed.
+
+## Still needed from the owner
+1. SMTP: create a mailbox such as `no-reply@ecosmartline.ae` in that cPanel and enter its password in
    `~/.ecosmartline/config.php` yourself (never send it in chat or commit it).
-4. Confirm the WhatsApp/phone number (+971 55 339 1907 in the brief vs +971 55 339 9107 on the sister sites).
-5. Confirm products actually offered (motorised retractable fabric pergolas? zip screens?) before adding pages.
-6. Real project photos (phone photos are fine) with permission to publish, plus project name/area/system for each.
-7. GA4 / Search Console / Bing access or IDs.
+2. Confirm the WhatsApp/phone number (+971 55 339 1907 in the brief vs +971 55 339 9107 on the sister sites).
+3. Confirm products actually offered (motorised retractable fabric pergolas? zip screens?) before adding pages.
+4. Real project photos (phone photos are fine) with permission to publish, plus project name/area/system for each.
+5. GA4 / Search Console / Bing access or IDs.
 
 ## Content rules followed
 No invented reviews, awards, certifications, prices, warranty periods or specifications. Illustrations are labelled

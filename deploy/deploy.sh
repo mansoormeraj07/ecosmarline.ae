@@ -184,6 +184,7 @@ main() {
   home_code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$SITE_URL/" 2>/dev/null || true)"
   if [[ "$live" == *"$BUILD_ID"* ]] && [ "$home_code" = "200" ]; then
     log "deployed $REMOTE (source ${BUILD_ID:0:7}) OK (home $home_code)"
+    indexnow_ping "$SRC" || true
   else
     log "health check failed (home $home_code, build-info: ${live:0:120}); rolling back"
     echo "$REMOTE" > "$SKIP_FILE"
@@ -195,6 +196,21 @@ main() {
   ls -1t "$BACKUPS"/docroot-*.tar.gz 2>/dev/null | tail -n +"$((KEEP_BACKUPS + 1))" | while read -r old; do
     rm -f -- "$old" "$old.manifest" "$old.sha"; log "pruned $old"
   done
+}
+
+# Tell IndexNow search engines (Bing and others) that the sitemap URLs changed. Best effort, never fails a deploy.
+indexnow_ping() {
+  local src="$1" key host urls
+  key="$(grep -o '"indexNowKey": *"[0-9a-f]\{8,64\}"' "$src/build-info.json" | grep -o '[0-9a-f]\{8,64\}' | tail -n 1 || true)"
+  [ -n "$key" ] && [ -f "$src/$key.txt" ] || return 0
+  host="${SITE_URL#https://}"; host="${host%%/*}"
+  urls="$(grep -o '<loc>[^<]*</loc>' "$src/sitemap.xml" | sed 's#</\?loc>##g' | head -n 1000 | sed 's/.*/"&"/' | paste -sd, -)"
+  [ -n "$urls" ] || return 0
+  local code
+  code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -H 'Content-Type: application/json; charset=utf-8' \
+    -d "{\"host\":\"$host\",\"key\":\"$key\",\"keyLocation\":\"$SITE_URL/$key.txt\",\"urlList\":[$urls]}" \
+    https://api.indexnow.org/indexnow 2>/dev/null || true)"
+  log "IndexNow ping: HTTP $code"
 }
 
 # Restore a backup tarball: remove files the failed deploy added, then extract the backup over the web root.

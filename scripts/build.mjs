@@ -182,7 +182,8 @@ for (const page of pages) {
 // ---------- build info (used by the deploy script and health checks) ----------
 let commit = process.env.GITHUB_SHA || '';
 try { commit = commit || execSync('git rev-parse HEAD', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch {}
-await write('build-info.json', JSON.stringify({ commit, built: new Date().toISOString(), pages: indexable.length }, null, 2));
+if (site.indexNowKey) await write(`${site.indexNowKey}.txt`, site.indexNowKey);
+await write('build-info.json', JSON.stringify({ commit, built: new Date().toISOString(), pages: indexable.length, indexNowKey: site.indexNowKey || '' }, null, 2));
 
 console.timeEnd('build');
 console.log(`Built ${pages.length} pages (${indexable.length} in sitemap), ${Object.keys(layout.assets.images).length} photo sets.`);

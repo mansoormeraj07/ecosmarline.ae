@@ -43,6 +43,9 @@ export const site = {
   // Website developer credit (footer), as on the sister sites.
   developer: { name: 'Heptix Technologies', url: 'https://heptix.ae/', phone: '+971 58 902 1050' },
 
+  // IndexNow (Bing, Yandex, Seznam…): public key, served as /<key>.txt. Not a secret.
+  indexNowKey: 'd0c5f61619c6df5f0c85ae9093636ad1',
+
   // Tracking IDs. Leave empty until the owner shares the real property IDs.
   tracking: {
     ga4: '',             // e.g. G-XXXXXXXXXX
