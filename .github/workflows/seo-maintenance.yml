@@ -32,6 +32,8 @@ jobs:
           DAY=$(date -u +%d)
           if [ "${{ github.event_name }}" = "schedule" ] && [ "$DAY" -gt 7 ]; then echo "Not the first Monday; skipping Lighthouse"; exit 0; fi
           mkdir -p reports/lighthouse
+          # Warm-up so the first audited page is not measured against a cold server/browser
+          npx -y lighthouse@12 "$SITE_URL/" --quiet --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=/tmp/warmup.json >/dev/null 2>&1 || true
           for p in "" "pergolas/bioclimatic-louvered-pergola/" "glass-rooms/" "contact/"; do
             name=$(echo "home$p" | tr '/' '-')
             npx -y lighthouse@12 "$SITE_URL/$p" --quiet --chrome-flags="--headless=new --no-sandbox" --form-factor=mobile --output=json --output=html --output-path="reports/lighthouse/$name" || true
