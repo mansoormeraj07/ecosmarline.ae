@@ -10,10 +10,10 @@ export const site = {
   lang: 'en',
   tagline: 'Outdoor architecture for the UAE climate',
 
-  // Contact. The phone/WhatsApp number comes from the owner's brief.
-  phoneDisplay: '+971 55 339 1907',
-  phoneE164: '+971553391907',
-  whatsapp: 'https://wa.me/971553391907',
+  // Contact. Phone/WhatsApp confirmed by the owner on 8 Dec 2026.
+  phoneDisplay: '+971 55 339 9107',
+  phoneE164: '+971553399107',
+  whatsapp: 'https://wa.me/971553399107',
   emails: ['info@ecopergola.ae', 'info@ecosmartline.com'],
   emailDisplay: 'info@ecosmartline.com',
 

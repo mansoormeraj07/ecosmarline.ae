@@ -124,7 +124,7 @@
       }).catch(function (err) {
         status.className = 'form-status is-error';
         var msg = err && err.message && err.message.length > 12 ? err.message : 'Sorry, the form could not be sent.';
-        status.innerHTML = msg + ' Please try again or <a href="https://wa.me/971553391907" target="_blank" rel="noopener">message us on WhatsApp</a>.';
+        status.innerHTML = msg + ' Please try again or <a href="https://wa.me/971553399107" target="_blank" rel="noopener">message us on WhatsApp</a>.';
         tokenPromise = null;
       }).then(function () { btn.disabled = false; });
     });
