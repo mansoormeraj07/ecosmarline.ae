@@ -71,7 +71,7 @@ export default {
   <div class="wrap intro-grid">
     <p class="intro-big reveal">Most outdoor spaces in the UAE go unused from May to October. The right structure changes that: shade that moves with the sun, air that keeps moving, and glass that blocks heat instead of trapping it.</p>
     <div class="intro-side reveal">
-      <p>Eco Smart Line is the outdoor-living studio of a Dubai aluminium and glass group with its own workshop. We focus on one thing: structures that make terraces, gardens, rooftops and poolsides comfortable for more months of the year.</p>
+      <p>Eco Smart Line is the outdoor-living studio of <a href="https://ecopergola.ae/" rel="noopener">Eco Pergola</a>, a Dubai aluminium and glass group with its own workshop. We focus on one thing: structures that make terraces, gardens, rooftops and poolsides comfortable for more months of the year.</p>
       <a class="text-link" href="/about/">About the studio ${icon.arrow}</a>
     </div>
   </div>

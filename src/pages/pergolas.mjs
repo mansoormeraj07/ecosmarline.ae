@@ -73,7 +73,7 @@ bioclimatic.body = servicePage({
 <li><strong>Villa terraces</strong> attached to the house, extending the living room outdoors.</li>
 <li><strong>Freestanding garden and pool pergolas</strong> with four posts, often with a lounge or dining set underneath.</li>
 <li><strong>Rooftops and penthouses</strong>, where wind exposure and anchoring to the slab need careful detailing.</li>
-<li><strong>Restaurants and cafés</strong> that want to keep outdoor covers open in more weather.</li></ul>
+<li><strong>Restaurants and cafés</strong> that want to keep outdoor covers open in more weather. Larger hospitality and retail jobs are delivered by our group company; see <a href="https://ecopergola.ae/services/commercial-pergola-dubai" rel="noopener">Eco Pergola\'s commercial pergola projects</a>.</li></ul>
 <p>Before we quote, we check what the structure will fix to, where the water will go and what your community allows.</p>`,
       figure: picture('use-pool', 'Freestanding louvred pergola beside a villa pool', { art: 'louvre', sizes: '(min-width: 960px) 45vw, 100vw' }),
     }),
@@ -98,7 +98,7 @@ const fixedFaqs = [
   { q: 'Why aluminium instead of wood for a pergola in the UAE?', a: '<p>Aluminium does not rot, warp, split or attract termites, and powder coating protects it from UV and humidity. Timber pergolas look warm but need regular sealing in Gulf sun. If you like the look of wood, wood-effect powder coat finishes are available on aluminium.</p>' },
   { q: 'Will a slatted pergola give enough shade?', a: '<p>It depends on slat spacing, depth and orientation to the sun. Closer, deeper slats give more shade. We set the slat layout using the orientation of your terrace so shade falls where you sit at the times you use the space.</p>' },
   { q: 'Can a fixed pergola keep rain out?', a: '<p>A slatted roof does not. If you want rain cover, choose a solid aluminium roof panel with a fall to a gutter, a <a href="/pergolas/glass-roof-pergola/">glass roof</a>, or a <a href="/pergolas/bioclimatic-louvered-pergola/">bioclimatic louvred roof</a>.</p>' },
-  { q: 'Can it be installed on a rooftop or over a car park?', a: '<p>Yes, with the right base and fixings. Rooftops need care around waterproofing and wind; car park pergolas need posts positioned for door opening and turning. We check both at survey.</p>' },
+  { q: 'Can it be installed on a rooftop or over a car park?', a: '<p>Yes, with the right base and fixings. Rooftops need care around waterproofing and wind; car park pergolas need posts positioned for door opening and turning. We check both at survey. For multi-bay and commercial parking shades, see our group\'s <a href="https://ecopergola.ae/services/car-parking-pergola-dubai" rel="noopener">car parking pergola service</a>.</p>' },
 ];
 const fixed = withSchema({
   path: 'pergolas/aluminium-pergola',
