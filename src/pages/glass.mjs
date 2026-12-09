@@ -58,7 +58,7 @@ glassRooms.body = servicePage({
     </div></section>`,
     split({
       eyebrow: 'Ideas', title: 'Popular ways clients use glass rooms', reverse: true,
-      html: `<ul class="ticks"><li><strong>Garden room</strong> off the living area, opening fully in winter.</li><li><strong>Rooftop lounge</strong> protected from wind and dust.</li><li><strong>Pool house</strong> or shaded seating beside the pool.</li><li><strong>Restaurant terrace enclosure</strong> to keep covers through summer.</li></ul>`,
+      html: `<ul class="ticks"><li><strong>Garden room</strong> off the living area, opening fully in winter.</li><li><strong>Rooftop lounge</strong> protected from wind and dust.</li><li><strong>Pool house</strong> or shaded seating beside the pool.</li><li><strong>Restaurant terrace enclosure</strong> to keep covers through summer.</li></ul><p>Need glass inside the house too? Our group also fits <a href="https://ecopergola.ae/services/glass-partition-dubai" rel="noopener">glass partitions</a> and <a href="https://ecopergola.ae/services/glass-handrail-dubai" rel="noopener">frameless glass handrails</a> through Eco Pergola.</p>`,
       figure: picture('use-glassroom', 'Glass room beside a pool', { art: 'glassRoom', sizes: '(min-width: 960px) 45vw, 100vw' }),
     }),
   ],
