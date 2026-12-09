@@ -44,7 +44,8 @@ export const site = {
   developer: { name: 'Heptix Technologies', url: 'https://heptix.ae/', phone: '+971 58 902 1050' },
 
   // IndexNow (Bing, Yandex, Seznam…): public key, served as /<key>.txt. Not a secret.
-  indexNowKey: 'd0c5f61619c6df5f0c85ae9093636ad1',
+  // Same key as the OpenSEO project, so both the deploy ping and OpenSEO submissions verify.
+  indexNowKey: 'a5613ef5603a44a982499cebc8120cf8',
 
   // Tracking IDs. Leave empty until the owner shares the real property IDs.
   tracking: {
