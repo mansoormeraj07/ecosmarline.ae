@@ -30,8 +30,8 @@ const bioFaqs = [
 const bioclimatic = withSchema({
   path: 'pergolas/bioclimatic-louvered-pergola',
   serviceName: 'Bioclimatic louvred pergola installation',
-  title: 'Bioclimatic Pergola UAE | Louvred Pergolas Dubai | Eco Smart Line',
-  description: 'Motorised bioclimatic louvred pergolas for UAE villas, rooftops and restaurants. Adjustable aluminium blades, hidden drainage, optional sensors and LED. Free survey.',
+  title: 'Bioclimatic Louvred Pergola Dubai & UAE | Eco Smart Line',
+  description: 'Motorised bioclimatic louvred pergolas for UAE villas, rooftops and restaurants. Adjustable aluminium blades, hidden drainage, sensors and LED. Free survey.',
   breadcrumbs: [...crumbsBase, { name: 'Bioclimatic pergola', href: '/pergolas/bioclimatic-louvered-pergola/' }],
   priority: 0.9,
   faqs: bioFaqs,
@@ -103,7 +103,7 @@ const fixedFaqs = [
 const fixed = withSchema({
   path: 'pergolas/aluminium-pergola',
   serviceName: 'Aluminium pergola fabrication and installation',
-  title: 'Aluminium Pergola Dubai | Slatted & Solid Roof | Eco Smart Line',
+  title: 'Aluminium Pergola Dubai | Slatted & Solid | Eco Smart Line',
   description: 'Custom fixed aluminium pergolas in Dubai: slatted, solid-roof and wood-effect designs for gardens, pools, rooftops and car parks, built in our workshop.',
   breadcrumbs: [...crumbsBase, { name: 'Aluminium pergola', href: '/pergolas/aluminium-pergola/' }],
   priority: 0.9,
@@ -159,7 +159,7 @@ const glassRoof = withSchema({
   path: 'pergolas/glass-roof-pergola',
   serviceName: 'Glass-roof pergola and canopy installation',
   title: 'Glass Roof Pergola & Canopies Dubai | Eco Smart Line',
-  description: 'Glass-roof pergolas and canopies in Dubai: laminated, solar-control glass on slim aluminium frames for terraces and entrances. Rain cover that keeps the daylight.',
+  description: 'Glass-roof pergolas and canopies in Dubai: laminated, solar-control glass on slim aluminium frames for terraces and entrances. Rain cover with daylight.',
   breadcrumbs: [...crumbsBase, { name: 'Glass-roof pergola', href: '/pergolas/glass-roof-pergola/' }],
   priority: 0.8,
   faqs: glassFaqs,
@@ -206,7 +206,7 @@ const hubFaqs = [
 ];
 const hub = {
   path: 'pergolas',
-  title: 'Aluminium Pergolas UAE | Bioclimatic & Fixed | Eco Smart Line',
+  title: 'Aluminium & Bioclimatic Pergolas UAE | Eco Smart Line',
   description: 'Compare aluminium pergola systems for UAE homes: bioclimatic louvred, fixed slatted and glass-roof pergolas. Designed, fabricated and installed in Dubai.',
   breadcrumbs: crumbsBase,
   priority: 0.9,
@@ -223,6 +223,7 @@ hub.body = h`
 </section>
 <section class="section">
   <div class="wrap">
+    <div class="section-head reveal"><p class="eyebrow">Systems</p><h2>Choose your pergola system</h2></div>
     ${cards([
       { href: '/pergolas/bioclimatic-louvered-pergola/', kicker: 'Adjustable', title: 'Bioclimatic louvred pergola', text: 'Motorised blades for shade, ventilation and rain cover. Best all-round choice for villas.', figure: picture('svc-louvre', 'Bioclimatic louvred pergola', { art: 'louvre', sizes: '(min-width: 960px) 33vw, 100vw' }) },
       { href: '/pergolas/aluminium-pergola/', kicker: 'Fixed', title: 'Fixed aluminium pergola', text: 'Slatted or solid roof, no moving parts. Best value for permanent shade.', figure: picture('svc-fixed', 'Fixed aluminium pergola', { art: 'fixed', sizes: '(min-width: 960px) 33vw, 100vw' }) },

@@ -48,7 +48,7 @@ ${ctaBand()}`,
 const cost = article({
   path: 'guides/pergola-cost-dubai',
   kicker: 'Pricing',
-  title: 'Pergola Price in Dubai: What Decides the Cost | Eco Smart Line',
+  title: 'Pergola Price in Dubai: Cost Guide | Eco Smart Line',
   description: 'What drives pergola prices in Dubai: system type, size and span, roof, motor and sensors, finish, site access and approvals. How to get an accurate quote.',
   h1: 'What decides the price of a pergola in Dubai',
   intro: 'Two pergolas of the same size can differ a lot in price. Here is what actually moves the number, so you can compare quotations fairly and spend where it matters.',
@@ -76,7 +76,7 @@ const cost = article({
 const noc = article({
   path: 'guides/pergola-permit-noc-dubai',
   kicker: 'Approvals',
-  title: 'Pergola NOC & Permits in Dubai: Homeowner Guide | Eco Smart Line',
+  title: 'Pergola NOC & Permits in Dubai | Eco Smart Line',
   description: 'Do you need a NOC or permit for a pergola or glass room in Dubai? How community approvals work, what drawings are asked for, and how to avoid delays.',
   h1: 'Pergola and glass room approvals in Dubai, explained',
   intro: 'Most outdoor structures in Dubai communities need approval before work starts. The exact route depends on where you live, so this guide explains the usual steps and what to check for your own community.',
@@ -130,7 +130,7 @@ const glassHeat = article({
   path: 'guides/glass-room-uae-heat',
   kicker: 'Glass rooms',
   title: 'Glass Rooms in UAE Heat: Glass, Shade & AC | Eco Smart Line',
-  description: 'How to plan a glass room that stays comfortable in UAE summer: orientation, solar-control and low-e glass, roof choice, shading, ventilation and air conditioning.',
+  description: 'How to plan a glass room that stays comfortable in UAE summer: orientation, solar-control and low-e glass, roof, shading, ventilation and air conditioning.',
   h1: 'How to plan a glass room that works in UAE summer',
   intro: 'A glass room can be the best room in the house for eight months and unusable for four, or comfortable all year. The difference is in decisions made before anything is ordered.',
   readMins: 6,
@@ -191,6 +191,7 @@ const hub = {
   <p class="lead">Straight answers to the questions we hear most at site surveys, written for UAE homes and weather.</p>
 </div></section>
 <section class="section"><div class="wrap">
+  <div class="section-head reveal"><p class="eyebrow">All guides</p><h2>Pergola and glass room guides for UAE homes</h2></div>
   ${cards(guides.map((g) => ({ href: `/${g.path}/`, kicker: g.body.match(/Guide · ([^<]+)/)?.[1] || 'Guide', title: g.title.split(' | ')[0], text: g.description, more: 'Read guide' })), 'cards--text')}
 </div></section>
 ${ctaBand()}`,

@@ -14,7 +14,7 @@
 - Live at https://ecosmartline.ae since 7 Dec 2026 17:27 UTC (cPanel account `ecosmartlineae`, web root `public_html`).
 - Old site archived (not deleted) to `~/.ecosmartline/legacy-20261207-172704/` with a full `.tar.gz`.
 - Cron: every 15 min, deploys new `production` commits; after each deploy, IndexNow notifies Bing and other
-  IndexNow engines of the sitemap URLs (key file `/d0c5f61619c6df5f0c85ae9093636ad1.txt`, public by design).
+  IndexNow engines of the sitemap URLs (key file `/a5613ef5603a44a982499cebc8120cf8.txt`, public by design; same key as the OpenSEO project).
 - Verified live: pages 200, old `.php` URLs 301, old scripts 404, internal files 403, HSTS/CSP/nosniff headers, Brotli.
 - Form: test enquiry accepted on the live server and sent via the server's mail(); inbox delivery to be confirmed.
 

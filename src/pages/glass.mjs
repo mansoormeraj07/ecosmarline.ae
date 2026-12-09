@@ -79,8 +79,8 @@ const slideFaqs = [
 const sliding = build({
   path: 'sliding-glass-walls',
   serviceName: 'Sliding and folding glass wall installation',
-  title: 'Sliding Glass Walls Dubai | Minimal & Folding | Eco Smart Line',
-  description: 'Slim-frame sliding and folding glass walls for Dubai villas, terraces and glass rooms. Wide openings, level thresholds and UAE-ready glass. Free survey and quote.',
+  title: 'Sliding & Folding Glass Walls Dubai | Eco Smart Line',
+  description: 'Slim-frame sliding and folding glass walls for Dubai villas, terraces and glass rooms. Wide openings, level thresholds and UAE-ready glass. Free survey & quote.',
   breadcrumbs: [{ name: 'Home', href: '/' }, { name: 'Sliding glass walls', href: '/sliding-glass-walls/' }],
   priority: 0.8,
   faqs: slideFaqs,
