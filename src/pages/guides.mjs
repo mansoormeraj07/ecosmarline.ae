@@ -7,7 +7,7 @@ import * as schema from '../lib/schema.mjs';
 const PUBLISHED = '2026-12-07';
 const base = [{ name: 'Home', href: '/' }, { name: 'Guides', href: '/guides/' }];
 
-function article({ path, title, description, h1, kicker, intro, sections, faqs, related, readMins }) {
+function article({ path, title, description, h1, kicker, intro, sections, faqs, related, readMins, published = PUBLISHED }) {
   const crumbs = [...base, { name: h1.length > 40 ? kicker : h1, href: `/${path}/` }];
   const toc = sections.map((s) => ({ id: slugify(s.h), h: s.h }));
   return {
@@ -18,7 +18,7 @@ function article({ path, title, description, h1, kicker, intro, sections, faqs, 
     breadcrumbs: crumbs,
     priority: 0.7,
     faqs,
-    schema: [schema.article({ headline: h1, description, path, datePublished: PUBLISHED }), schema.breadcrumbList(crumbs), schema.faqPage(faqs)].filter(Boolean),
+    schema: [schema.article({ headline: h1, description, path, datePublished: published }), schema.breadcrumbList(crumbs), schema.faqPage(faqs)].filter(Boolean),
     body: h`
 <article>
   <header class="page-hero page-hero--simple">
@@ -26,7 +26,7 @@ function article({ path, title, description, h1, kicker, intro, sections, faqs, 
       <p class="eyebrow">Guide · ${kicker}</p>
       <h1>${h1}</h1>
       <p class="lead">${intro}</p>
-      <p class="meta">Updated <time datetime="${PUBLISHED}">7 December 2026</time> · ${readMins} min read · By the ${site.name} team</p>
+      <p class="meta">Updated <time datetime="${published}">${new Date(published + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time> · ${readMins} min read · By the ${site.name} team</p>
     </div>
   </header>
   <div class="section article-body">
@@ -175,12 +175,40 @@ const maintenance = article({
   ],
 });
 
-const guides = [cost, noc, compare, glassHeat, maintenance];
+const rooftop = article({
+  path: 'guides/rooftop-terrace-pergola-dubai',
+  published: '2026-12-14',
+  kicker: 'Rooftops',
+  title: 'Rooftop & Terrace Pergolas in Dubai | Eco Smart Line',
+  description: 'Planning a pergola on a Dubai rooftop, penthouse terrace or balcony: wind loads, fixing without damaging waterproofing, drainage, heat and approvals.',
+  h1: 'Pergolas for rooftops and terraces in Dubai',
+  intro: 'A rooftop or terrace can become the best room in the house once it has shade. It also brings questions a garden pergola does not: wind, fixings, waterproofing and building rules. Here is what to plan for.',
+  readMins: 5,
+  sections: [
+    { h: 'Wind is the main design load', html: '<p>Higher up, wind is stronger and gustier than at ground level, and Dubai gets strong shamal winds. A rooftop pergola needs posts, beams and fixings sized for its height and exposure, not copied from a garden design. On a <a href="/pergolas/bioclimatic-louvered-pergola/">bioclimatic louvred pergola</a>, a wind sensor that opens the blades in high wind reduces the load on the structure.</p>' },
+    { h: 'Fixing without damaging the waterproofing', html: '<p>Most roofs and terraces have a waterproof membrane under the tiles. Every fixing through it is a possible leak. Options include fixing to structural walls or parapets, using weighted or plinth bases where the slab allows, or core fixings that are sealed and flashed properly. The survey decides which fits your slab.</p>' },
+    { h: 'Drainage and rain', html: '<p>Winter rain in Dubai is short but heavy. A solid or <a href="/pergolas/glass-roof-pergola/">glass roof</a> and a louvred roof both collect water, so plan where the downpipes go and connect them to existing roof drains. Water should never be dumped onto a membrane or a neighbour\'s terrace.</p>' },
+    { h: 'Heat on a rooftop', html: '<p>Rooftops get sun all day and reflected heat from the floor. Shade with ventilation works better than a closed box: louvres that open let hot air escape. Light-coloured powder coat, fans and misting can help. If you want to enclose the space, read <a href="/guides/glass-room-uae-heat/">how glass rooms cope with UAE heat</a> first.</p>' },
+    { h: 'Building and community approvals', html: '<p>In towers and many villa communities, structures on roofs and terraces need written approval from the building management, owners association or master developer before work starts. Height and visibility from the street are common conditions. Our <a href="/guides/pergola-permit-noc-dubai/">NOC guide</a> explains the usual steps.</p>' },
+    { h: 'Access and installation', html: '<p>Material has to reach the roof by lift, stairs or crane. Aluminium systems are made in sections in our workshop so they fit lifts and stairwells and go up quickly on site. Tell us about access early so the quotation includes it.</p><p>Eco Smart Line is part of the <a href="https://ecopergola.ae/" rel="noopener">Eco Pergola</a> group, which builds rooftop and terrace pergolas across the UAE.</p>' },
+  ],
+  faqs: [
+    { q: 'Can a pergola go on an apartment terrace?', a: '<p>Often yes, with written approval from the building management or owners association. We design light, sectional structures that fit lifts and protect the waterproofing.</p>' },
+    { q: 'Which pergola is best for a windy rooftop?', a: '<p>An aluminium louvred pergola with a wind sensor is a strong choice, because the blades open in high wind. Fixed slatted aluminium is also suitable when sized for the exposure.</p>' },
+  ],
+  related: [
+    { href: '/pergolas/bioclimatic-louvered-pergola/', kicker: 'System', title: 'Bioclimatic pergolas', more: 'View' },
+    { href: '/guides/pergola-cost-dubai/', kicker: 'Guide', title: 'What decides the price', more: 'Read' },
+    { href: '/contact/', kicker: 'Survey', title: 'Book a free rooftop survey', more: 'Contact' },
+  ],
+});
+
+const guides = [cost, noc, compare, glassHeat, maintenance, rooftop];
 
 const hub = {
   path: 'guides',
   title: 'Pergola & Glass Room Buying Guides UAE | Eco Smart Line',
-  description: 'Practical guides for UAE homeowners: pergola prices, NOC approvals, choosing a pergola type, glass rooms in summer heat and maintenance.',
+  description: 'Practical guides for UAE homeowners: pergola prices, NOC approvals, choosing a pergola type, rooftop pergolas, glass rooms in heat and care.',
   breadcrumbs: base,
   priority: 0.6,
   schema: [schema.breadcrumbList(base)],
