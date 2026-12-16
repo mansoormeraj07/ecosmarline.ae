@@ -203,12 +203,69 @@ const rooftop = article({
   ],
 });
 
-const guides = [cost, noc, compare, glassHeat, maintenance, rooftop];
+const smart = article({
+  path: 'guides/motorised-smart-pergola-dubai',
+  published: '2026-12-16',
+  kicker: 'Smart pergolas',
+  title: 'Motorised & Smart Pergolas in Dubai | Eco Smart Line',
+  description: 'How motorised smart pergolas work in Dubai: louvre motors, remote and app control, rain and wind sensors, LED, home automation, power and maintenance.',
+  h1: 'Motorised and smart pergolas: what to know before you buy',
+  intro: 'A smart pergola is a louvered aluminium pergola whose roof moves by motor and can react to rain, wind and your phone. Here is what the technology does, what it needs on site, and where it is worth the money in the UAE.',
+  readMins: 6,
+  sections: [
+    { h: 'What makes a pergola "smart"', html: '<p>The base is a <a href="/pergolas/bioclimatic-louvered-pergola/">bioclimatic louvered pergola</a>: aluminium blades that rotate to shade, ventilate or close against rain. A motor turns the blades, a control unit takes commands, and optional sensors let the roof act on its own. Add LED lighting, side screens or glass walls and the same controls can run those too.</p><p>A fixed pergola has none of this. If all you need is permanent shade, a <a href="/pergolas/aluminium-pergola/">fixed aluminium pergola</a> is simpler and cheaper.</p>' },
+    { h: 'Ways to control it', html: '<ul><li><strong>Remote control:</strong> the standard option, with preset blade angles.</li><li><strong>Wall switch:</strong> useful for restaurants and shared spaces.</li><li><strong>App control:</strong> through a gateway on your home Wi-Fi, where the motor system supports it.</li><li><strong>Home automation:</strong> some systems connect to smart-home platforms, so the roof, lights and screens can be part of a scene.</li></ul><p>Which options are available depends on the motor and control system. We confirm this in writing in the quotation rather than promising every feature for every system.</p>' },
+    { h: 'Rain and wind sensors', html: '<p>A rain sensor closes the blades at the first drops, so cushions stay dry when you are not home. A wind sensor moves the blades to a safe position in strong gusts, which matters on <a href="/guides/rooftop-terrace-pergola-dubai/">rooftops and exposed terraces</a> during shamal winds. Sensors need a clear position on the frame, away from walls that block rain or wind.</p>' },
+    { h: 'Power and cabling', html: '<p>The motor, LED drivers and any heaters or fans need a power supply near the pergola, normally run by your electrician to a point we specify. Cables are hidden inside the posts and beams, which is why lighting and extras should be decided at design stage. Retrofitting later is possible but costs more and is harder to hide.</p>' },
+    { h: 'Is motorised worth it in the UAE?', html: '<p>For a terrace you use from October to May, yes for most villas: you change from open sky in the evening to full shade at noon with one button, and the roof closes itself for the few heavy rain days. In midsummer, the ability to tilt blades for shade while hot air escapes keeps the space usable for longer at the start and end of the day. Our <a href="/guides/bioclimatic-vs-fixed-vs-retractable/">pergola comparison</a> sets out the trade-offs.</p>' },
+    { h: 'Looking after the motor and sensors', html: '<p>Dust is the main enemy. Rinse blades and gutters with fresh water in dusty months, keep sensors clean so they read correctly, and run the roof through its full range every few weeks so seals and linkages do not stiffen. An annual service check is sensible. See the <a href="/guides/pergola-maintenance-uae/">maintenance guide</a>.</p>' },
+  ],
+  faqs: [
+    { q: 'What happens to a motorised pergola in a power cut?', a: '<p>The blades stay where they were. Once power returns, the roof works normally. Ask about manual override options for your chosen system at quotation stage.</p>' },
+    { q: 'Can I control my pergola from my phone?', a: '<p>Yes, where the chosen motor system offers an app or smart-home gateway. We confirm the control options for your system before you order.</p>' },
+    { q: 'Can a smart pergola close automatically when it rains?', a: '<p>Yes, with an optional rain sensor. A wind sensor can also move the blades to a safe position in strong wind.</p>' },
+  ],
+  related: [
+    { href: '/pergolas/bioclimatic-louvered-pergola/', kicker: 'System', title: 'Bioclimatic louvered pergolas', more: 'View' },
+    { href: '/guides/pergola-lighting-cooling-uae/', kicker: 'Guide', title: 'Pergola lighting, fans and misting', more: 'Read' },
+    { href: '/contact/', kicker: 'Survey', title: 'Book a free site survey', more: 'Contact' },
+  ],
+});
+
+const comfort = article({
+  path: 'guides/pergola-lighting-cooling-uae',
+  published: '2026-12-16',
+  kicker: 'Lighting & cooling',
+  title: 'Pergola Lighting, Fans & Misting in the UAE | Eco Smart Line',
+  description: 'How to light and cool a pergola in the UAE: integrated LED, dimming, ceiling fans, misting systems, heaters for winter and how to plan cables at design stage.',
+  h1: 'Lighting and cooling a pergola in the UAE',
+  intro: 'Most pergolas in the UAE are used in the evening and in the cooler months. Good lighting and some help with heat decide how many hours a year you actually sit outside. Here is how to plan both.',
+  readMins: 5,
+  sections: [
+    { h: 'Integrated LED lighting', html: '<p>LED strips can sit in a channel inside the beams or along the blades of a <a href="/pergolas/bioclimatic-louvered-pergola/">louvered pergola</a>, giving even, glare-free light with no visible fittings. Warm white suits dining and lounging; dimming lets you set the mood. Colour-changing LED is available but most villa owners end up using warm white.</p><p>On a <a href="/pergolas/aluminium-pergola/">fixed aluminium pergola</a>, light can run along the beams or as downlights in a solid roof panel.</p>' },
+    { h: 'Ceiling fans', html: '<p>Moving air makes a shaded terrace feel several degrees cooler. Outdoor-rated fans can be fixed to a solid roof section or a beam designed to take them. On a louvered roof, the fan position is planned so it does not clash with the moving blades.</p>' },
+    { h: 'Misting systems', html: '<p>Misting cools by evaporation and works best when the air is dry. On humid coastal evenings the effect is weaker and surfaces can get damp, so position nozzles at the edge of the seating area rather than over it, and use a filtered supply to limit scale on the nozzles and the powder coat.</p>' },
+    { h: 'Heaters for winter evenings', html: '<p>From December to February, evenings can be cool enough for a heater. Electric infrared heaters fixed to the structure keep the floor free. They need their own power supply and safe distances from the roof and any fabric screens.</p>' },
+    { h: 'Plan cables before production', html: '<p>Lighting, fans, heaters and motors all need power. When we know what you want at design stage, cables run hidden inside the posts and beams. Added later, they often end up in surface conduits. Ask your electrician to bring a supply to a point near the pergola before installation day. For the motor and sensor side, see our <a href="/guides/motorised-smart-pergola-dubai/">smart pergola guide</a>.</p>' },
+    { h: 'Shade first, then cooling', html: '<p>No fan or mister can make up for a roof in the wrong place. Orientation, blade angle, roof colour and side screens do most of the work; cooling equipment adds comfort on top. If you want an enclosed, air-conditioned space instead, read <a href="/guides/glass-room-uae-heat/">how glass rooms cope with UAE heat</a>.</p>' },
+  ],
+  faqs: [
+    { q: 'Can lights be added to an existing pergola?', a: '<p>Usually yes, but cables may need surface channels. If you are still planning your pergola, decide on lighting now so wiring is hidden inside the frame.</p>' },
+    { q: 'Do misting systems damage aluminium pergolas?', a: '<p>Powder-coated aluminium does not rust, but hard water can leave scale marks. A filtered supply and positioning nozzles away from the roof limit this.</p>' },
+  ],
+  related: [
+    { href: '/guides/motorised-smart-pergola-dubai/', kicker: 'Guide', title: 'Motorised and smart pergolas', more: 'Read' },
+    { href: '/guides/pergola-cost-dubai/', kicker: 'Guide', title: 'What decides the price', more: 'Read' },
+    { href: '/contact/', kicker: 'Quote', title: 'Request a quote', more: 'Contact' },
+  ],
+});
+
+const guides = [cost, noc, compare, glassHeat, maintenance, rooftop, smart, comfort];
 
 const hub = {
   path: 'guides',
   title: 'Pergola & Glass Room Buying Guides UAE | Eco Smart Line',
-  description: 'Practical guides for UAE homeowners: pergola prices, NOC approvals, choosing a pergola type, rooftop pergolas, glass rooms in heat and care.',
+  description: 'Practical guides for UAE homeowners: pergola prices, NOC approvals, pergola types, smart pergolas, lighting, rooftops and glass rooms.',
   breadcrumbs: base,
   priority: 0.6,
   schema: [schema.breadcrumbList(base)],

@@ -34,7 +34,7 @@ const systems = [
 
 export default {
   path: '',
-  title: 'Luxury Pergolas & Outdoor Living Dubai | Eco Smart Line',
+  title: 'Luxury Pergolas Dubai & Glass Rooms UAE | Eco Smart Line',
   description: 'Bioclimatic and aluminium pergolas, glass rooms and sliding glass walls for UAE villas and terraces. Designed and built in our Dubai workshop. Free site survey.',
   bodyClass: 'home',
   priority: 1.0,
