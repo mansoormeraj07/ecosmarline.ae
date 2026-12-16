@@ -1,4 +1,4 @@
-import { site } from '../site.config.mjs';
+import { site, services, emirates } from '../site.config.mjs';
 import { urlFor } from './html.mjs';
 
 const ORG_ID = `${site.url}/#organization`;
@@ -45,7 +45,16 @@ export const localBusiness = () => ({
       closes: site.hours.close,
     },
   ],
-  areaServed: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Ras Al Khaimah', 'Umm Al Quwain', 'Fujairah'].map((n) => ({ '@type': 'AdministrativeArea', name: n })),
+  areaServed: emirates.map((n) => ({ '@type': 'AdministrativeArea', name: n })),
+  knowsAbout: ['Bioclimatic pergolas', 'Louvered pergolas', 'Aluminium pergolas', 'Glass roof pergolas', 'Glass rooms', 'Sunrooms', 'Sliding glass walls', 'Folding glass doors'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Pergolas and glass systems',
+    itemListElement: services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.label, url: `${site.url}/${s.slug}/` },
+    })),
+  },
 });
 
 export const website = () => ({
@@ -75,7 +84,7 @@ export const service = ({ name, description, path, serviceType }) => ({
   description,
   url: site.url + urlFor(path),
   provider: { '@id': BIZ_ID },
-  areaServed: { '@type': 'Country', name: 'United Arab Emirates' },
+  areaServed: [{ '@type': 'Country', name: 'United Arab Emirates' }, ...emirates.map((n) => ({ '@type': 'AdministrativeArea', name: n }))],
 });
 
 // Only for FAQs that are visible on the same page.

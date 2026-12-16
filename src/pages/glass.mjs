@@ -16,6 +16,7 @@ const roomFaqs = [
   { q: 'Will a glass room be too hot in summer?', a: '<p>It can be if the glass and ventilation are wrong. In the UAE we specify solar-control or low-e insulated glass, a solid or shaded roof where the sun is strongest, opening panels for cross-ventilation and, for year-round use, space for air conditioning. Our <a href="/guides/glass-room-uae-heat/">glass room heat guide</a> explains the choices.</p>' },
   { q: 'Can a glass room be air-conditioned?', a: '<p>Yes. Plan it from the start: insulated glass, thermally broken frames where specified, sealed joints and a position for the indoor and outdoor AC units. Your AC contractor sizes the unit; we give them the glass and frame data.</p>' },
   { q: 'Do I need approval to enclose a terrace?', a: '<p>Enclosing a terrace changes the building and almost always needs community approval, and may need a permit from the licensing authority. We prepare drawings for the application. See the <a href="/guides/pergola-permit-noc-dubai/">approvals guide</a>.</p>' },
+  { q: 'Is a glass room the same as a sunroom, winter garden or conservatory?', a: '<p>Broadly, yes. These names describe the same idea: a room with a glass or part-glass roof and glass walls, attached to the house or freestanding. In the UAE the design priority is the opposite of Europe: keeping heat out rather than in, so roof shading, solar-control glass and ventilation matter more than insulation for winter.</p>' },
   { q: 'Can the walls open fully?', a: '<p>Yes. Walls can be sliding or folding glass, so the room opens to the garden on cooler days. See <a href="/sliding-glass-walls/">sliding and folding glass walls</a>.</p>' },
 ];
 const glassRooms = build({
@@ -32,7 +33,7 @@ glassRooms.body = servicePage({
   h1: 'Glass rooms and enclosures for UAE villas',
   short: 'a glass room',
   quoteTopic: 'a glass room',
-  lead: 'Turn a terrace, courtyard or rooftop into a bright room you can use in every season. Aluminium frames, the right glass for Gulf sun, and walls that slide open when the weather is kind.',
+  lead: 'Turn a terrace, courtyard or rooftop into a bright glass room, sunroom or winter garden you can use in every season. Aluminium frames, the right glass for Gulf sun, and walls that slide open when the weather is kind.',
   highlights: ['Solar-control glass', 'Sliding or folding walls', 'Glass or solid roof', 'AC-ready detailing'],
   image: 'svc-glassroom', imageAlt: 'Aluminium and glass room enclosing a villa terrace', art: 'glassRoom',
   formPreset: 'Glass room / enclosure',
