@@ -72,7 +72,7 @@ glassRooms.body = servicePage({
 
 // ---------------------------------------------------------------- Sliding walls
 const slideFaqs = [
-  { q: 'Sliding or folding: which should I choose?', a: '<p>Sliding panels keep the view widest when closed, because there are fewer frames, and they stack behind each other when open. Folding panels open almost the full width but stack as a group at one or both sides. If the view matters most, choose sliding; if a completely clear opening matters most, choose folding.</p>' },
+  { q: 'Sliding or folding: which should I choose?', a: '<p>Sliding panels keep the view widest when closed, because there are fewer frames, and they stack behind each other when open. Folding panels open almost the full width but stack as a group at one or both sides. If the view matters most, choose sliding; if a completely clear opening matters most, choose folding. Our <a href="/guides/sliding-vs-folding-glass-doors-uae/">sliding vs folding guide</a> goes into detail.</p>' },
   { q: 'How slim can the frames be?', a: '<p>Minimal sliding systems have very slim visible interlocks. Exact sightlines depend on the system, panel size and glass weight, and we confirm them with drawings before you order.</p>' },
   { q: 'Can sliding walls close the sides of a pergola?', a: '<p>Yes. Sliding glass is a common way to close one or more sides of a bioclimatic pergola or glass-roof pergola, creating a room that can open fully.</p>' },
   { q: 'Are the tracks flush with the floor?', a: '<p>Many systems allow a recessed bottom track for a level threshold, which needs planning with the floor finish and drainage. On existing floors, a low-profile surface track is often used.</p>' },

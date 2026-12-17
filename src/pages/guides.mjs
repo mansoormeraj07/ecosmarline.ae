@@ -260,7 +260,35 @@ const comfort = article({
   ],
 });
 
-const guides = [cost, noc, compare, glassHeat, maintenance, rooftop, smart, comfort];
+const glassWalls = article({
+  path: 'guides/sliding-vs-folding-glass-doors-uae',
+  published: '2026-12-17',
+  kicker: 'Glass walls',
+  title: 'Sliding vs Folding Glass Doors in the UAE | Eco Smart Line',
+  description: 'Sliding or folding glass doors for a UAE villa, terrace or pergola: views, opening width, heat and dust, thresholds, cleaning and how to choose.',
+  h1: 'Sliding or folding glass doors: which suits a UAE home?',
+  intro: 'Both open a room to the garden or terrace. They behave differently in sun, sand and everyday use. Here is how to choose between them.',
+  readMins: 5,
+  sections: [
+    { h: 'How each system works', html: '<p><strong>Sliding</strong> panels run on tracks and slide behind each other, so part of the opening is always covered by stacked glass. <strong>Folding</strong> (bi-fold) panels are hinged together and fold to one or both sides, opening almost the full width. See our <a href="/sliding-glass-walls/">sliding and folding glass walls</a> for the systems we install.</p>' },
+    { h: 'View and opening width', html: '<p>Sliding systems have fewer frames, so when closed the view is wider and cleaner, which suits a sea, golf or garden view that you mostly enjoy from inside. Folding systems win when a completely clear opening matters, for example joining a living room to a pool deck for parties.</p>' },
+    { h: 'Heat, sand and wind', html: '<p>In the UAE the doors stay closed most of the summer, so seals and glass matter more than how they open. Ask for solar-control or low-e insulated glass and good brush or gasket seals against dust. Large sliding panels with fewer joints are often easier to seal. Exposed rooftops and coastal plots need panels and locks rated for the wind load.</p>' },
+    { h: 'Thresholds and tracks', html: '<p>A recessed bottom track gives a level step-free threshold, but it has to be planned with the floor finish and drainage so winter rain and wash water drain away. On existing floors a low-profile surface track is usual. Tracks collect sand, so choose a design that is easy to vacuum.</p>' },
+    { h: 'Daily use and cleaning', html: '<p>Sliding doors open with one panel for a quick step outside. Folding doors usually open as a set, though many have a single "traffic door". Both need tracks vacuumed and wiped regularly in dusty months. Our <a href="/guides/pergola-maintenance-uae/">maintenance guide</a> has a simple routine.</p>' },
+    { h: 'Closing the sides of a pergola', html: '<p>Glass walls are a popular way to turn a <a href="/pergolas/bioclimatic-louvered-pergola/">bioclimatic pergola</a> into a room you can use in winter, or to enclose a <a href="/glass-rooms/">glass room</a>. Sliding panels are the more common choice here because they fit between posts neatly. Our group site <a href="https://ecopergola.ae/" rel="noopener">Eco Pergola</a> shows more pergola and enclosure options.</p>' },
+  ],
+  faqs: [
+    { q: 'Which is cheaper, sliding or folding glass doors?', a: '<p>It depends on the system and size. Folding doors have more hinges and hardware per metre; large sliding panels need heavier glass and tracks. We quote both when either would suit your opening.</p>' },
+    { q: 'Do glass doors need approval in Dubai?', a: '<p>Replacing doors in an existing opening often does not, but enclosing a terrace or the sides of a pergola usually needs community approval. See our <a href="/guides/pergola-permit-noc-dubai/">NOC guide</a>.</p>' },
+  ],
+  related: [
+    { href: '/sliding-glass-walls/', kicker: 'System', title: 'Sliding glass walls', more: 'View' },
+    { href: '/guides/glass-room-uae-heat/', kicker: 'Guide', title: 'Glass rooms in UAE heat', more: 'Read' },
+    { href: '/contact/', kicker: 'Survey', title: 'Book a free survey', more: 'Contact' },
+  ],
+});
+
+const guides = [cost, noc, compare, glassHeat, maintenance, rooftop, smart, comfort, glassWalls];
 
 const hub = {
   path: 'guides',
