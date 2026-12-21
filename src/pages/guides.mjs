@@ -288,7 +288,35 @@ const glassWalls = article({
   ],
 });
 
-const guides = [cost, noc, compare, glassHeat, maintenance, rooftop, smart, comfort, glassWalls];
+const glassRoomCost = article({
+  path: 'guides/glass-room-cost-dubai',
+  published: '2026-12-21',
+  kicker: 'Pricing',
+  title: 'Glass Room Cost in Dubai: What Affects Price | Eco Smart Line',
+  description: 'What decides the price of a glass room, sunroom or winter garden in Dubai: size, roof, glass type, opening walls, air conditioning, finish and approvals.',
+  h1: 'What decides the price of a glass room in Dubai',
+  intro: 'Glass rooms vary more in price than most home projects, because the glass, roof and opening walls can be specified in many ways. Here is what moves the number, so you can compare quotations fairly.',
+  readMins: 5,
+  sections: [
+    { h: 'Size and shape', html: '<p>Area matters, but so does shape. A simple rectangle against one wall costs less per square metre than an L-shape, a corner room or a freestanding room with four glazed sides. Larger glass panels look better but need heavier frames and more lifting on site.</p>' },
+    { h: 'The roof', html: '<p>The roof is one of the biggest choices. A solid insulated roof keeps the room coolest. A <a href="/pergolas/glass-roof-pergola/">glass roof</a> gives light but needs solar-control glass and often shading. A <a href="/pergolas/bioclimatic-louvered-pergola/">louvred bioclimatic roof</a> with glass sides costs more but lets you vent hot air. Read <a href="/guides/glass-room-uae-heat/">how glass rooms cope with UAE heat</a> before choosing.</p>' },
+    { h: 'Glass type', html: '<p>Single toughened glass is the most economical. Double-glazed units with low-e or solar-control coating cost more but make a real difference to heat and AC running costs in the UAE. Laminated glass adds safety for roofs and large panels.</p>' },
+    { h: 'Fixed or opening walls', html: '<p>Fixed glass is the cheapest per metre. <a href="/sliding-glass-walls/">Sliding or folding walls</a> add tracks, hardware and seals, and are priced per panel. Our <a href="/guides/sliding-vs-folding-glass-doors-uae/">sliding vs folding guide</a> explains the difference.</p>' },
+    { h: 'Air conditioning, lighting and finish', html: '<p>If you want to use the room in summer, plan AC, power and lighting at design stage. Thermally broken frames and special colours or wood-effect finishes add cost. Retrofitting any of these later costs more than planning them in.</p>' },
+    { h: 'Site work and approvals', html: '<p>Floor levelling, foundations, waterproofing and access can add cost. Enclosing a terrace usually needs community approval and drawings; see our <a href="/guides/pergola-permit-noc-dubai/">NOC guide</a>. For pergola price ranges, see the <a href="https://ecopergola.ae/guides/pergola-cost-dubai" rel="noopener">Eco Pergola cost guide</a>.</p>' },
+  ],
+  faqs: [
+    { q: 'Is a glass room cheaper than a home extension?', a: '<p>Usually yes, because it needs less concrete and masonry and is built faster. Final cost depends on the roof, glass and AC you choose.</p>' },
+    { q: 'How do I get an accurate glass room price?', a: '<p>Send photos and rough sizes on WhatsApp or book a free survey in Dubai. We itemise roof, glass, walls and extras so you can compare options.</p>' },
+  ],
+  related: [
+    { href: '/glass-rooms/', kicker: 'System', title: 'Glass rooms', more: 'View' },
+    { href: '/guides/pergola-cost-dubai/', kicker: 'Guide', title: 'Pergola price guide', more: 'Read' },
+    { href: '/contact/', kicker: 'Quote', title: 'Request a quote', more: 'Contact' },
+  ],
+});
+
+const guides = [cost, noc, compare, glassHeat, maintenance, rooftop, smart, comfort, glassWalls, glassRoomCost];
 
 const hub = {
   path: 'guides',
