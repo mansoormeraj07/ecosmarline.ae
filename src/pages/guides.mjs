@@ -316,7 +316,35 @@ const glassRoomCost = article({
   ],
 });
 
-const guides = [cost, noc, compare, glassHeat, maintenance, rooftop, smart, comfort, glassWalls, glassRoomCost];
+const carPark = article({
+  path: 'guides/car-parking-pergola-villa-dubai',
+  published: '2026-12-24',
+  kicker: 'Parking',
+  title: 'Car Parking Pergolas for Villas in Dubai | Eco Smart Line',
+  description: 'Planning a car parking pergola or carport at a Dubai villa: aluminium vs shade sails, post positions, roof options, heat, drainage and approvals.',
+  h1: 'Car parking pergolas for Dubai villas',
+  intro: 'A car parked in UAE summer sun can get very hot inside within minutes. A well-planned parking pergola keeps it cooler and protects the paint, and it can look like part of the house rather than an add-on.',
+  readMins: 4,
+  sections: [
+    { h: 'Aluminium pergola or shade sail?', html: '<p>Fabric shade sails and steel car park shades are common and economical. An <a href="/pergolas/aluminium-pergola/">aluminium pergola</a> costs more but does not rust, needs no fabric replacement, and can match your windows, gates and garden pergola in colour. For villas where looks matter, aluminium is usually the better long-term choice.</p>' },
+    { h: 'Post positions and turning space', html: '<p>Posts must leave room to open car doors, turn in and out of the gate, and walk past. Cantilevered or wall-mounted designs reduce posts in the way. We mark post positions on the drawing so you can check them against your cars before fabrication.</p>' },
+    { h: 'Roof options', html: '<p>A solid insulated roof gives full shade and keeps rain off. Slatted roofs look lighter but let some sun and rain through. A <a href="/pergolas/bioclimatic-louvered-pergola/">louvred roof</a> is less common for parking but works where the space doubles as an outdoor seating area.</p>' },
+    { h: 'Heat, dust and drainage', html: '<p>Light colours stay cooler in direct sun. Solid roofs need gutters and downpipes that drain away from the driveway and gate. Plan any lighting or EV charger cabling before installation.</p>' },
+    { h: 'Approvals', html: '<p>Most Dubai communities have rules on parking shade height, colour and position, and many need an NOC before work starts. See our <a href="/guides/pergola-permit-noc-dubai/">NOC guide</a>.</p>' },
+    { h: 'Larger and commercial parking', html: '<p>For multi-bay, office, school or mall parking shades, our group company Eco Pergola runs a dedicated <a href="https://ecopergola.ae/services/car-parking-pergola-dubai" rel="noopener">car parking pergola service in Dubai</a>.</p>' },
+  ],
+  faqs: [
+    { q: 'How many cars can one parking pergola cover?', a: '<p>Any number, in bays. A typical villa pergola covers one to three cars; larger spans need deeper beams or extra posts.</p>' },
+    { q: 'Can the parking pergola match my garden pergola?', a: '<p>Yes. We can use the same profiles and RAL colour so the parking pergola and garden pergola look like one design.</p>' },
+  ],
+  related: [
+    { href: '/pergolas/aluminium-pergola/', kicker: 'System', title: 'Aluminium pergolas', more: 'View' },
+    { href: '/guides/pergola-cost-dubai/', kicker: 'Guide', title: 'Pergola price guide', more: 'Read' },
+    { href: '/contact/', kicker: 'Survey', title: 'Book a free survey', more: 'Contact' },
+  ],
+});
+
+const guides = [cost, noc, compare, glassHeat, maintenance, rooftop, smart, comfort, glassWalls, glassRoomCost, carPark];
 
 const hub = {
   path: 'guides',
