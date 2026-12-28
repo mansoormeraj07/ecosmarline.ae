@@ -116,7 +116,7 @@ areas.body = h`
   <ul class="area-list reveal">${dubaiAreas.map((a) => `<li>${a}</li>`)}</ul>
 </div></section>
 <section class="section tint"><div class="wrap two-col">
-  <div class="reveal"><p class="eyebrow">Other Emirates</p><h2>Abu Dhabi, Sharjah and beyond</h2><p>For projects outside Dubai, send your location on WhatsApp. We confirm survey dates and plan fabrication and installation so the crew is on site for the minimum time.</p></div>
+  <div class="reveal"><p class="eyebrow">Other Emirates</p><h2>Abu Dhabi, Sharjah and beyond</h2><p>For projects outside Dubai, send your location on WhatsApp. We confirm survey dates and plan fabrication and installation so the crew is on site for the minimum time. Read our <a href="/guides/pergola-abu-dhabi-sharjah/">guide to projects outside Dubai</a>.</p></div>
   <ul class="area-list reveal">${emirates.filter((e) => e !== 'Dubai').map((a) => `<li>${a}</li>`)}</ul>
 </div></section>
 ${ctaBand()}`;

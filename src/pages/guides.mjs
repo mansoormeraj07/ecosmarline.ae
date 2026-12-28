@@ -344,7 +344,34 @@ const carPark = article({
   ],
 });
 
-const guides = [cost, noc, compare, glassHeat, maintenance, rooftop, smart, comfort, glassWalls, glassRoomCost, carPark];
+const otherEmirates = article({
+  path: 'guides/pergola-abu-dhabi-sharjah',
+  published: '2026-12-28',
+  kicker: 'Other Emirates',
+  title: 'Pergolas in Abu Dhabi, Sharjah & Northern Emirates | Eco Smart Line',
+  description: 'Planning a pergola or glass room outside Dubai: approvals in Abu Dhabi and Sharjah, coastal and desert conditions, surveys, delivery and installation.',
+  h1: 'Pergolas and glass rooms outside Dubai',
+  intro: 'We build from our Dubai workshop for villas across the UAE. Projects in Abu Dhabi, Sharjah and the Northern Emirates follow the same design steps, with a few local differences worth knowing.',
+  readMins: 4,
+  sections: [
+    { h: 'Approvals differ by emirate and community', html: '<p>Each emirate has its own municipality rules, and gated communities add their own design guidelines on top. In Abu Dhabi and Sharjah, as in Dubai, structures in villa gardens and on terraces usually need approval before work starts. We prepare the drawings these applications ask for. The steps are similar to those in our <a href="/guides/pergola-permit-noc-dubai/">Dubai NOC guide</a>; always confirm with your community or municipality.</p>' },
+    { h: 'Coastal plots', html: '<p>Waterfront homes in Abu Dhabi, Ras Al Khaimah and Umm Al Quwain face salt air and stronger wind. Powder-coated aluminium handles salt well with regular fresh-water rinsing, and fixings should be stainless steel. Wind loads need planning for exposed plots, as on <a href="/guides/rooftop-terrace-pergola-dubai/">rooftops</a>.</p>' },
+    { h: 'Inland and desert areas', html: '<p>Inland areas such as Al Ain get higher summer heat and more dust. A <a href="/pergolas/bioclimatic-louvered-pergola/">louvred roof</a> that vents hot air, light colours and good seals on any <a href="/glass-rooms/">glass room</a> make the biggest difference.</p>' },
+    { h: 'Survey, delivery and installation', html: '<p>For projects outside Dubai, send your location, photos and rough sizes on WhatsApp first. We confirm a survey date, then fabricate in our workshop so the crew spends the minimum time on site. See the <a href="/areas/">areas we serve</a>.</p>' },
+    { h: 'Wider group support', html: '<p>Eco Smart Line is part of the <a href="https://ecopergola.ae/" rel="noopener">Eco Pergola</a> group, which also handles larger residential and commercial shade projects across the Emirates.</p>' },
+  ],
+  faqs: [
+    { q: 'Is the survey free outside Dubai?', a: '<p>Surveys in Dubai are free. Outside Dubai, share your location and we will confirm the survey arrangement before booking.</p>' },
+    { q: 'Do prices change outside Dubai?', a: '<p>The structure costs the same; travel, delivery and installation days are planned per project and shown clearly in the quotation.</p>' },
+  ],
+  related: [
+    { href: '/areas/', kicker: 'Coverage', title: 'Areas we serve', more: 'View' },
+    { href: '/guides/pergola-cost-dubai/', kicker: 'Guide', title: 'Pergola price guide', more: 'Read' },
+    { href: '/contact/', kicker: 'Quote', title: 'Request a quote', more: 'Contact' },
+  ],
+});
+
+const guides = [cost, noc, compare, glassHeat, maintenance, rooftop, smart, comfort, glassWalls, glassRoomCost, carPark, otherEmirates];
 
 const hub = {
   path: 'guides',
