@@ -348,7 +348,7 @@ const otherEmirates = article({
   path: 'guides/pergola-abu-dhabi-sharjah',
   published: '2026-12-28',
   kicker: 'Other Emirates',
-  title: 'Pergolas in Abu Dhabi, Sharjah & Northern Emirates | Eco Smart Line',
+  title: 'Pergolas in Abu Dhabi, Sharjah & the Emirates | Eco Smart Line',
   description: 'Planning a pergola or glass room outside Dubai: approvals in Abu Dhabi and Sharjah, coastal and desert conditions, surveys, delivery and installation.',
   h1: 'Pergolas and glass rooms outside Dubai',
   intro: 'We build from our Dubai workshop for villas across the UAE. Projects in Abu Dhabi, Sharjah and the Northern Emirates follow the same design steps, with a few local differences worth knowing.',
