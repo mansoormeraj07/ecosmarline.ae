@@ -97,14 +97,16 @@ bioclimatic.body = servicePage({
 const fixedFaqs = [
   { q: 'Why aluminium instead of wood for a pergola in the UAE?', a: '<p>Aluminium does not rot, warp, split or attract termites, and powder coating protects it from UV and humidity. Timber pergolas look warm but need regular sealing in Gulf sun. If you like the look of wood, wood-effect powder coat finishes are available on aluminium.</p>' },
   { q: 'Will a slatted pergola give enough shade?', a: '<p>It depends on slat spacing, depth and orientation to the sun. Closer, deeper slats give more shade. We set the slat layout using the orientation of your terrace so shade falls where you sit at the times you use the space.</p>' },
+  { q: 'What slat sizes and spacing do you use?', a: '<p>Pergola slats are usually aluminium box sections from about 50 to 150 mm deep, spaced to suit how much shade you want. A gap equal to the slat width gives roughly half shade at midday; closer or deeper slats, or slats angled to the sun path, give more. We confirm slat size, spacing and direction on the drawing before fabrication.</p>' },
+  { q: 'Fixed pergola or bioclimatic pergola?', a: '<p>A fixed slatted pergola is simpler and costs less, with no motor to maintain. A bioclimatic pergola lets you open, close and angle the blades and keeps rain out when closed. Our <a href="/guides/bioclimatic-vs-fixed-vs-retractable/">comparison guide</a> explains which suits your terrace.</p>' },
   { q: 'Can a fixed pergola keep rain out?', a: '<p>A slatted roof does not. If you want rain cover, choose a solid aluminium roof panel with a fall to a gutter, a <a href="/pergolas/glass-roof-pergola/">glass roof</a>, or a <a href="/pergolas/bioclimatic-louvered-pergola/">bioclimatic louvred roof</a>.</p>' },
   { q: 'Can it be installed on a rooftop or over a car park?', a: '<p>Yes, with the right base and fixings. Rooftops need care around waterproofing and wind; car park pergolas need posts positioned for door opening and turning (see the <a href="/guides/car-parking-pergola-villa-dubai/">car parking pergola guide</a>). We check both at survey (see our <a href="/guides/rooftop-terrace-pergola-dubai/">rooftop and terrace pergola guide</a>). For multi-bay and commercial parking shades, see our group\'s <a href="https://ecopergola.ae/services/car-parking-pergola-dubai" rel="noopener">car parking pergola service</a>.</p>' },
 ];
 const fixed = withSchema({
   path: 'pergolas/aluminium-pergola',
   serviceName: 'Aluminium pergola fabrication and installation',
-  title: 'Aluminium Pergola Dubai | Slatted & Solid | Eco Smart Line',
-  description: 'Custom fixed aluminium pergolas in Dubai: slatted, solid-roof and wood-effect designs for gardens, pools, rooftops and car parks, built in our workshop.',
+  title: 'Aluminium Pergola Dubai | Fixed & Slatted | Eco Smart Line',
+  description: 'Fixed and slatted aluminium pergolas in Dubai: slat sizes and spacing to suit your shade, solid-roof and wood-effect designs, built in our workshop.',
   breadcrumbs: [...crumbsBase, { name: 'Aluminium pergola', href: '/pergolas/aluminium-pergola/' }],
   priority: 0.9,
   faqs: fixedFaqs,
@@ -168,7 +170,7 @@ glassRoof.body = servicePage({
   eyebrow: 'Pergolas · Glass roof',
   h1: 'Glass-roof pergolas and canopies',
   short: 'a glass-roof pergola',
-  lead: 'A slim aluminium frame with a laminated glass roof: cover from rain and dust that keeps the terrace bright and the view from inside the house open.',
+  lead: 'A glass roof for your terrace: a slim aluminium frame with laminated glass that gives cover from rain and dust while keeping the terrace bright and the view from inside the house open.',
   highlights: ['Laminated safety glass', 'Solar-control options', 'Integrated gutter', 'Canopies & entrances'],
   image: 'svc-glassroof', imageAlt: 'Aluminium pergola with a glass roof attached to a villa', art: 'glassRoof',
   formPreset: 'Glass-roof pergola or canopy',
